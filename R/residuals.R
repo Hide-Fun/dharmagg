@@ -149,7 +149,8 @@ categorical_panel <- function(x, groups, style) {
     fill = ifelse(significant %in% TRUE, style$signal, style$box)
   )
   outliers <- data.frame(group = data$group[boxes$group], residual = boxes$out)
-  subtitle <- if (any(significant, na.rm = TRUE)) {
+  uniformity_significant <- any(significant, na.rm = TRUE)
+  subtitle <- if (uniformity_significant) {
     "Within-group deviations from uniformity significant"
   } else {
     "Within-group deviation from uniformity n.s."
@@ -163,12 +164,13 @@ categorical_panel <- function(x, groups, style) {
     } else {
       "n.s."
     }
-    subtitle <- paste(
+    subtitle <- c(
       subtitle,
-      paste("Levene test for homogeneity of variance", status),
-      sep = "  \n"
+      paste("Levene test for homogeneity of variance", status)
     )
   }
+  highlight <- c(uniformity_significant, !is.na(levene) & levene < 0.05)
+  subtitle[highlight] <- paste0("{.significant ", subtitle[highlight], "}")
   ggplot2::ggplot(data, ggplot2::aes(x = .data$group)) +
     ggplot2::geom_hline(
       yintercept = diagnostic_quantiles,
@@ -203,18 +205,18 @@ categorical_panel <- function(x, groups, style) {
     ggplot2::coord_cartesian(ylim = c(0, 1)) +
     ggplot2::labs(
       title = "DHARMa residual vs. predicted",
-      subtitle = subtitle,
+      subtitle = paste(subtitle, collapse = "  \n"),
       x = "Model predictions",
       y = "DHARMa residual"
     ) +
     style$theme +
     ggplot2::theme(
       plot.subtitle = marquee::element_marquee(
-        colour = if (any(significant, levene < 0.05, na.rm = TRUE)) {
-          style$signal
-        } else {
-          style$fg
-        }
+        style = marquee::modify_style(
+          marquee::classic_style(),
+          "significant",
+          color = style$signal
+        )
       )
     )
 }
