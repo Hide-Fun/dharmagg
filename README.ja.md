@@ -18,11 +18,14 @@ DHARMa の標準的なモデル診断図を ggplot2 で描画する R パッケ�
 
 ## インストール
 
-リポジトリをクローンし、リポジトリ直下を作業ディレクトリとして R で実行します。
+remotes を使って GitHub から直接インストールします。
 
 ```r
-devtools::install()
+remotes::install_github("Hide-Fun/dharmagg")
 ```
+
+remotes が未導入の場合は、`install.packages("remotes")` でインストールします。
+リポジトリが非公開の間は、読み取り権限のある GitHub トークンを環境変数 `GITHUB_PAT` に設定してから実行します。
 
 ## 使い方
 

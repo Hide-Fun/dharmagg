@@ -18,11 +18,14 @@ Each row shows the same simulated residuals in **light mode (left)** and **dark 
 
 ## Installation
 
-Clone the repository and run the following in R from the repository root.
+Install directly from GitHub with remotes.
 
 ```r
-devtools::install()
+remotes::install_github("Hide-Fun/dharmagg")
 ```
+
+If remotes is missing, install it with `install.packages("remotes")`.
+While the repository is private, set `GITHUB_PAT` to a GitHub token with read access to the repository before running the command.
 
 ## Usage
 
