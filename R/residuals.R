@@ -35,7 +35,8 @@ residual_panel <- function(x, style) {
   }
 
   plot <- ggplot2::ggplot(data, ggplot2::aes(.data$predictor, .data$residual))
-  if (n > 10000L) {
+  show_density <- n > 10000L
+  if (show_density) {
     plot <- plot + residual_density(data, style)
   } else {
     plot <- plot +
@@ -50,8 +51,8 @@ residual_panel <- function(x, style) {
   plot <- plot +
     ggplot2::geom_point(
       data = data[outliers, ],
-      shape = 8,
-      size = if (n > 10000L) 0.9 else 1.7,
+      shape = if (show_density) 1 else 8,
+      size = if (show_density) 0.9 else 1.7,
       colour = outlier_colour
     ) +
     ggplot2::scale_x_continuous(breaks = seq(0, 1, by = 0.2)) +
