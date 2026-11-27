@@ -25,7 +25,6 @@ remotes::install_github("Hide-Fun/dharmagg")
 ```
 
 If remotes is missing, install it with `install.packages("remotes")`.
-While the repository is private, set `GITHUB_PAT` to a GitHub token with read access to the repository before running the command.
 
 ## Usage
 

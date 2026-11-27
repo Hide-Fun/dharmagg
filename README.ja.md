@@ -25,7 +25,6 @@ remotes::install_github("Hide-Fun/dharmagg")
 ```
 
 remotes が未導入の場合は、`install.packages("remotes")` でインストールします。
-リポジトリが非公開の間は、読み取り権限のある GitHub トークンを環境変数 `GITHUB_PAT` に設定してから実行します。
 
 ## 使い方
 
