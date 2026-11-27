@@ -1,3 +1,5 @@
 ^AGENTS\.md$
 ^SPEC\.md$
 ^LICENSE$
+^README(\.ja)?\.md$
+^docs/figures$

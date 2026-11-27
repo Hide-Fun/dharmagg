@@ -1,18 +1,30 @@
 # dharmagg
 
-DHARMa の標準的なモデル診断図を ggplot2 で描画する R パッケージです。
-`DHARMa::simulateResiduals()` で作成済みの残差オブジェクトを使い、左に一様分布の Q–Q プロット、右に予測値に対する残差を表示します。
-残差の計算と診断検定には DHARMa を使います。
+[日本語](README.ja.md)
 
-## インストール
+dharmagg is an R package that draws DHARMa's standard model diagnostic plots with ggplot2.
+It uses an existing residual object from `DHARMa::simulateResiduals()` and displays a uniform Q–Q plot on the left and residuals against fitted values on the right.
+DHARMa provides the residuals and diagnostic tests.
 
-リポジトリをクローンし、リポジトリ直下を作業ディレクトリとして R で実行します。
+## Plot examples
+
+Each row shows the same simulated residuals in **light mode (left)** and **dark mode (right)**.
+
+| Residual panel | Light and dark |
+| --- | --- |
+| Scatterplot (`mtcars`) | ![Residual scatterplots in light and dark modes](docs/figures/scatter-light-dark.png) |
+| Boxplots (`iris`) | ![Residual boxplots in light and dark modes](docs/figures/boxplot-light-dark.png) |
+| Density plot (10,001 simulated observations) | ![Residual density plots in light and dark modes](docs/figures/density-light-dark.png) |
+
+## Installation
+
+Clone the repository and run the following in R from the repository root.
 
 ```r
 devtools::install()
 ```
 
-## 使い方
+## Usage
 
 ```r
 library(dharmagg)
@@ -24,18 +36,18 @@ gg_dharma(simulation)
 gg_dharma(simulation, mode = "dark")
 ```
 
-`gg_dharma()` は左右のパネルを結合した patchwork オブジェクトを返します。
-ライトモードが既定です。
+`gg_dharma()` returns the two panels as a patchwork object.
+Light mode is the default.
 
-| 関数 | 描画内容 |
+| Function | Plot |
 | --- | --- |
-| `gg_dharma_qq()` | 一様分布の Q–Q プロットと、一様性、分散、外れ値の検定結果 |
-| `gg_dharma_residuals()` | 予測値に対する残差の散布図、箱ひげ図、または大標本での密度表示 |
+| `gg_dharma_qq()` | Uniform Q–Q plot with tests for uniformity, dispersion, and outliers |
+| `gg_dharma_residuals()` | Residuals against fitted values as a scatterplot, boxplots, or a density plot for large samples |
 
-各パネルを個別に描く関数は `ggplot` オブジェクトを返し、どちらも `mode = "dark"` を指定できます。
-箱ひげ図では、予測値のグループに一意に対応づけられる場合に元のカテゴリ名を表示します。
-文字は marquee で描画し、Arial が利用できない環境では `sans` を使います。
+Both functions for individual panels return a `ggplot` object and accept `mode = "dark"`.
+Boxplots show the original category labels when they can be matched unambiguously to groups of fitted values.
+Text is rendered with marquee, using Arial when available and the system sans-serif font otherwise.
 
-## ライセンス
+## License
 
-[GPL 第3版以降](LICENSE)。
+[GPL version 3 or later](LICENSE).
