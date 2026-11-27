@@ -1,0 +1,9 @@
+Package: dharmagg
+Title: Model Diagnostics from 'DHARMa' with 'ggplot2'
+Version: 0.0.0.9000
+Authors@R: person("Hidehito", "Okada", role = c("aut", "cre"),
+    email = "58735730+Hide-Fun@users.noreply.github.com")
+Description: Draws the standard residual diagnostics of 'DHARMa' with
+    'ggplot2' using an existing simulated residual object.
+License: file LICENSE
+Encoding: UTF-8
