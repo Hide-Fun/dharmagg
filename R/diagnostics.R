@@ -166,7 +166,7 @@ qq_panel <- function(x, style) {
 
   ggplot2::ggplot(data, ggplot2::aes(.data$expected, .data$observed)) +
     ggplot2::geom_abline(slope = 1, intercept = 0, colour = style$diagonal) +
-    ggplot2::geom_point(shape = 2, size = 1.7, colour = style$fg) +
+    ggplot2::geom_point(shape = 2, size = 1.7, colour = style$fg, alpha = 0.5) +
     marquee::geom_marquee(
       data = labels,
       ggplot2::aes(
