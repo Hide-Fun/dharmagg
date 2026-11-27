@@ -90,23 +90,29 @@ diagnostic_style <- function(x, mode) {
     )
   }
   style$family <- family
-  style$theme <- marquee::marquefy_theme(
-    ggplot2::theme_classic(base_size = 11, base_family = family) +
-      ggplot2::theme(
-        text = ggplot2::element_text(colour = style$fg),
-        axis.text = ggplot2::element_text(colour = style$fg),
-        axis.line = ggplot2::element_line(colour = style$fg),
-        axis.ticks = ggplot2::element_line(colour = style$fg),
-        plot.title = ggplot2::element_text(
-          hjust = 0.5,
-          size = 11,
-          face = "bold"
-        ),
-        plot.subtitle = ggplot2::element_text(hjust = 0.5, size = 9),
-        plot.background = ggplot2::element_rect(fill = style$bg, colour = NA),
-        panel.background = ggplot2::element_rect(fill = style$bg, colour = NA)
-      )
-  )
+  theme <- ggplot2::theme_classic(base_size = 11, base_family = family) +
+    ggplot2::theme(
+      text = ggplot2::element_text(colour = style$fg),
+      axis.text = ggplot2::element_text(colour = style$fg),
+      axis.line = ggplot2::element_line(colour = style$fg),
+      axis.ticks = ggplot2::element_line(colour = style$fg),
+      plot.title = ggplot2::element_text(
+        hjust = 0.5,
+        size = 11,
+        face = "bold"
+      ),
+      plot.subtitle = ggplot2::element_text(hjust = 0.5, size = 9),
+      plot.background = ggplot2::element_rect(fill = style$bg, colour = NA),
+      panel.background = ggplot2::element_rect(fill = style$bg, colour = NA)
+    )
+  # Marquee gives each converted text element its own style.
+  axis_elements <- grep("^axis[.](text|title)", names(theme), value = TRUE)
+  for (name in axis_elements) {
+    if (inherits(theme[[name]], "element_text")) {
+      theme[[name]]$face <- "bold"
+    }
+  }
+  style$theme <- marquee::marquefy_theme(theme)
   style
 }
 
@@ -151,7 +157,7 @@ qq_panel <- function(x, style) {
     colour = ifelse(significant, style$signal, style$fg),
     label = paste0(
       c("KS", "Dispersion", "Outlier"),
-      " test: p = ",
+      " test: *p* = ",
       round(p_values, 5),
       "  \nDeviation ",
       status
