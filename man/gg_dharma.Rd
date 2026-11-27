@@ -26,9 +26,22 @@ Draw the uniform Q-Q plot and residuals versus predictions from an existing
 DHARMa simulation. The residual panel switches between a scatterplot, a
 density display, and boxplots using the standard DHARMa selection rules.
 }
+\details{
+Boxplots use the original category labels when they can be matched
+unambiguously to groups of fitted predictions. Otherwise, the groups
+retain their prediction-based labels.
+
+Text is rendered with marquee. The font is Arial when available and
+the system sans-serif font otherwise. The colour scheme does not change
+the plotted data or test results.
+}
 \examples{
 model <- lm(mpg ~ wt, data = mtcars)
 residuals <- DHARMa::simulateResiduals(model)
 gg_dharma(residuals)
 gg_dharma_qq(residuals, mode = "dark")
+
+categorical_model <- lm(Sepal.Length ~ Species, data = iris)
+categorical_residuals <- DHARMa::simulateResiduals(categorical_model)
+gg_dharma_residuals(categorical_residuals)
 }
